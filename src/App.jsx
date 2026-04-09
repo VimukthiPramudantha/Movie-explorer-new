@@ -17,7 +17,6 @@ const App = ({ setMode, mode }) => {
 
    
      <Router>
-      <ThemeToggle />
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/movies" element={<Movies />} />

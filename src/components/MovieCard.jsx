@@ -22,23 +22,23 @@ const MovieCard = ({ movie }) => {
   return (
     <Card
       sx={{
-        width: 220,
-        m: 1.5,
+        width: 280,
+        minWidth: 280,
+        flexShrink: 0,
+        m: 2,
         backgroundColor: "var(--card-bg)",
-        backdropFilter: "blur(8px)",
-        borderRadius: "16px",
+        backdropFilter: "blur(12px)",
+        borderRadius: "20px",
         overflow: "hidden",
-        transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+        transition: "all 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
         border: "1px solid var(--glass-border)",
         boxShadow: "var(--shadow)",
         position: "relative",
+        cursor: "pointer",
         "&:hover": {
-          transform: "translateY(-10px) scale(1.02)",
-          boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5)",
+          transform: "translateY(-12px) scale(1.02)",
+          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
           border: "1px solid var(--accent-color)",
-          "& .card-overlay": {
-            opacity: 1,
-          },
           "& .card-media": {
             transform: "scale(1.1)",
           }
@@ -47,7 +47,7 @@ const MovieCard = ({ movie }) => {
       onClick={handleClick}
     >
       <CardActionArea sx={{ display: 'flex', flexDirection: 'column', height: '100%', alignItems: 'stretch' }}>
-        <Box sx={{ position: 'relative', overflow: 'hidden', height: 320 }}>
+        <Box sx={{ position: 'relative', overflow: 'hidden', height: 420 }}>
           <CardMedia
             className="card-media"
             component="img"

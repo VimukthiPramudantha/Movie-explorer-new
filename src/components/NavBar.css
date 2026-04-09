@@ -131,6 +131,11 @@
   transform: rotate(5deg) scale(1.1);
 }
 
+.theme-toggle-nav {
+  display: flex;
+  align-items: center;
+}
+
 @media (max-width: 768px) {
   .nav-links span {
     display: none;

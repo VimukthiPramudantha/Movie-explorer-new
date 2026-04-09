@@ -5,6 +5,7 @@ import MovieFilterIcon from '@mui/icons-material/MovieFilter';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import HomeIcon from '@mui/icons-material/Home';
 import LoginIcon from '@mui/icons-material/Login';
+import ThemeToggle from './ThemeToggle';
 import './NavBar.css';
 
 export default function NavBar() {
@@ -53,6 +54,9 @@ export default function NavBar() {
               <LoginIcon className="nav-icon" />
               <span>Login</span>
             </Link>
+          </li>
+          <li className="theme-toggle-nav">
+            <ThemeToggle />
           </li>
           <li>
             <Link to="/profile" className="profile-link">
