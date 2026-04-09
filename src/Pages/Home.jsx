@@ -1,128 +1,160 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import './Home.css';
-import AccountCircle from '@mui/icons-material/AccountCircle';
-import Footer from '../components/Footer';
+import MovieCard from '../components/MovieCard';
 import NavBar from '../components/NavBar';
+import Footer from '../components/Footer';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { Button, IconButton, Typography, Box, Container } from '@mui/material';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
-// 🔑 Replace with your actual TMDB API key
 const API_KEY = '1661898522a7fbc95d9a46a24ff55ce3';
-
-// 📥 TMDB trending movie endpoint (weekly)
 const TRENDING_API = `https://api.themoviedb.org/3/trending/movie/week?api_key=${API_KEY}`;
-const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/original'; // Base URL for movie images
+const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/original';
 
-/**
- * Home Page Component
- * -------------------
- * Displays the main landing view with a featured movie banner, trending movies carousel,
- * and promotional feature highlights.
- */
 const Home = () => {
-  const [movies, setMovies] = useState([]);            // 🎬 Trending movie list
-  const [currentIndex, setCurrentIndex] = useState(0); // ▶️ Index for rotating banner
+  const [movies, setMovies] = useState([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const navigate = useNavigate();
 
-  // 🚀 Fetch trending movies on mount
   useEffect(() => {
     fetch(TRENDING_API)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data.results)) {
           setMovies(data.results);
-        } else {
-          console.error('Unexpected API response:', data);
         }
       })
-      .catch((err) => {
-        console.error('Error fetching trending movies:', err);
-      });
+      .catch((err) => console.error('Error:', err));
   }, []);
 
-  // 🔁 Rotate banner movie every 5 seconds
   useEffect(() => {
+    if (movies.length === 0) return;
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % movies.length);
-    }, 5000);
-    return () => clearInterval(interval); // 🧼 Clean up on unmount
+      setCurrentIndex((prev) => (prev + 1) % Math.min(movies.length, 5));
+    }, 8000);
+    return () => clearInterval(interval);
   }, [movies]);
 
-  // 🖼️ Determine current banner background image
-  const backgroundImage =
-    movies.length > 0 && movies[currentIndex]?.backdrop_path
-      ? `${IMAGE_BASE_URL}${movies[currentIndex].backdrop_path}`
-      : '';
+  const nextBanner = () => {
+    setCurrentIndex((prev) => (prev + 1) % Math.min(movies.length, 5));
+  };
+
+  const prevBanner = () => {
+    setCurrentIndex((prev) => (prev - 1 + Math.min(movies.length, 5)) % Math.min(movies.length, 5));
+  };
+
+  const currentMovie = movies[currentIndex];
 
   return (
-    <div className="page-container">
-      
+    <div className="home-container">
       <NavBar />
-      <div className="home-wrapper">
+      
+      {/* 🎬 Cinematic Hero Section */}
+      <section className="hero-section">
+        {movies.length > 0 && (
+          <div 
+            className="hero-banner"
+            style={{ backgroundImage: `url(${IMAGE_BASE_URL}${currentMovie?.backdrop_path})` }}
+          >
+            <div className="hero-overlay">
+              <Container maxWidth="xl" className="hero-content">
+                <Box className="animate-fade-in">
+                  <Typography variant="overline" className="hero-trending">
+                    #{(currentIndex + 1)} in Movies Today
+                  </Typography>
+                  <Typography variant="h1" className="hero-title">
+                    {currentMovie?.title}
+                  </Typography>
+                  <Typography variant="body1" className="hero-description">
+                    {currentMovie?.overview}
+                  </Typography>
+                  
+                  <Box className="hero-actions">
+                    <Button 
+                      variant="contained" 
+                      startIcon={<PlayArrowIcon />}
+                      className="play-btn"
+                      onClick={() => navigate(`/movie/${currentMovie?.id}`)}
+                    >
+                      Play Now
+                    </Button>
+                    <Button 
+                      variant="outlined" 
+                      startIcon={<InfoOutlinedIcon />}
+                      className="info-btn"
+                      onClick={() => navigate(`/movie/${currentMovie?.id}`)}
+                    >
+                      More Info
+                    </Button>
+                  </Box>
+                </Box>
+              </Container>
 
-        {/* 🎥 Featured Movie Banner */}
-        <div
-          className="overlay-banner"
-          style={{
-            backgroundImage: `url(${backgroundImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            color: '#fff',
-            padding: '4rem 2rem',
-          }}
-        >
-          <div className="content">
-            {movies.length > 0 && (
-              <>
-                <h1>{movies[currentIndex]?.title}</h1>
-                <p>{movies[currentIndex]?.overview}</p>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* 🧭 Trending Movie Scroll */}
-        <section className="movie-scroll">
-          <h2>🔥 Top Trending Movies</h2>
-          <div className="scroll-container">
-            {movies.slice(0, 10).map((movie) => (
-              <div className="movie-card" key={movie.id}>
-                <img
-                  src={
-                    movie.poster_path
-                      ? `${IMAGE_BASE_URL}${movie.poster_path}`
-                      : 'https://via.placeholder.com/300x450?text=No+Image'
-                  }
-                  alt={movie.title}
-                />
-                <p>{movie.title}</p>
+              <div className="banner-controls">
+                <IconButton onClick={prevBanner} className="control-btn"><ArrowBackIosNewIcon /></IconButton>
+                <IconButton onClick={nextBanner} className="control-btn"><ArrowForwardIosIcon /></IconButton>
               </div>
-            ))}
-          </div>
-        </section>
 
-        {/* ✅ App Feature Highlights */}
-        <section className="reasons-section">
-          <h2>🍿 Why Choose Movie Explorer?</h2>
-          <div className="reasons-grid">
-            <div className="reason-card">
-              <h3>Watch on Your TV</h3>
-              <p>Stream on Smart TVs, consoles, Chromecast, and more.</p>
-            </div>
-            <div className="reason-card">
-              <h3>Offline Downloads</h3>
-              <p>Download movies and shows to watch anytime, anywhere.</p>
-            </div>
-            <div className="reason-card">
-              <h3>Stream Everywhere</h3>
-              <p>Access from phone, tablet, laptop, or TV seamlessly.</p>
-            </div>
-            <div className="reason-card">
-              <h3>Kid Profiles</h3>
-              <p>Safe, fun spaces for kids to explore movies they love.</p>
+              <div className="hero-bottom-gradient"></div>
             </div>
           </div>
+        )}
+      </section>
+
+      <main className="main-content">
+        {/* 🔥 Trending Movies Section */}
+        <section className="trending-section">
+          <Container maxWidth="xl">
+            <div className="section-header">
+              <Typography variant="h4" className="section-title">
+                Trending <span className="highlight">Now</span>
+              </Typography>
+              <Button onClick={() => navigate('/movies')} className="see-all-btn">See All</Button>
+            </div>
+            
+            <div className="movies-slider">
+              {movies.slice(0, 15).map((movie) => (
+                <MovieCard key={movie.id} movie={movie} />
+              ))}
+            </div>
+          </Container>
         </section>
 
-      </div>
+        {/* ✨ Why Choose Section */}
+        <section className="features-section">
+          <Container maxWidth="lg">
+            <Typography variant="h3" align="center" className="features-title">
+              Ultimate Cinematic Experience
+            </Typography>
+            <div className="features-grid">
+              <div className="feature-item animate-hover">
+                <div className="feature-icon">📺</div>
+                <Typography variant="h5">Smart TV Ready</Typography>
+                <Typography variant="body2">Watch on everything from Apple TV to Xbox.</Typography>
+              </div>
+              <div className="feature-item animate-hover">
+                <div className="feature-icon">⏬</div>
+                <Typography variant="h5">Offline Mode</Typography>
+                <Typography variant="body2">Take your movies with you, even without internet.</Typography>
+              </div>
+              <div className="feature-item animate-hover">
+                <div className="feature-icon">🔄</div>
+                <Typography variant="h5">Cross-Platform</Typography>
+                <Typography variant="body2">Seamlessly switch between phone, tablet, and TV.</Typography>
+              </div>
+              <div className="feature-item animate-hover">
+                <div className="feature-icon">🛡️</div>
+                <Typography variant="h5">Kids Safe</Typography>
+                <Typography variant="body2">Curated content for the younger audience.</Typography>
+              </div>
+            </div>
+          </Container>
+        </section>
+      </main>
+
       <Footer />
     </div>
   );

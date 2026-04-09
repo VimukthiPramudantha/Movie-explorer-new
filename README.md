@@ -1,105 +1,104 @@
 # Movie Explorer App 🎬
 
-## Overview
-A responsive movie discovery app using TMDb API. Features include search, trending, movie details, user login/register, profile, and dark/light mode.
+![Movie Explorer Banner](assets/banner.png)
 
-## 🚀 Live Demo
- 🔗 [https://movie-explorer-new.vercel.app]
+## 🌟 Overview
+Movie Explorer is a modern, high-performance web application designed for cinematic discovery. Powered by the **TMDb API** and built with **React**, it offers a seamless experience for browsing trending titles, searching for favorites, and managing a personalized watchlist.
 
-## Features Implemented
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![MUI](https://img.shields.io/badge/Material--UI-0081CB?style=for-the-badge&logo=material-ui&logoColor=white)](https://mui.com/)
+[![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://movie-explorer-new.vercel.app)
 
-- 🔐 User  (Login/Register)
-- 🔍 Movie Search and Trending Movies
-- 🔍 Movie sorting by popularity and rating
-- 🎥 Movie Details Page with YouTube Trailer
-- ⭐ Add to Favorites (stored in localStorage)
-- 🎛️ Filter Movies by Genre, Year, and Rating
-- 🌗 Light/Dark Theme Toggle
-- 📱 Responsive UI using Material-UI
-- 🔒 Protected Routes (Profile, Favorites)
-- ⚠️ Error Handling for API and Network Issues
+---
 
-## Setup Instructions
+## 🚀 Key Features
 
-### 1. Clone the repo
+![Feature Preview](assets/preview.png)
+
+- **🔍 Smart Discovery**: Explore trending, popular, and top-rated movies with ease.
+- **🎯 Advanced Filtering**: Sort and filter movies by genre, release year, and rating.
+- **🎥 Multimedia Rich**: View detailed movie information, including high-quality trailers via YouTube integration.
+- **🔐 Secure Authentication**: Integrated Login and Registration system for personalized experiences.
+- **⭐ Personalized Favorites**: Save your must-watch movies to a favorites list (persisted via LocalStorage).
+- **🌓 Dynamic Themes**: Seamlessly toggle between Light and Dark modes for comfortable viewing.
+- **📱 Ultra Responsive**: A fluid UI built with Material-UI that looks stunning on every device.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technology |
+| :--- | :--- |
+| **Frontend** | React, Material-UI (MUI), React Router |
+| **State Management** | React Context API |
+| **API Integration** | TMDb API, Axios |
+| **Persistence** | LocalStorage |
+| **Environment** | Node.js, npm |
+
+---
+
+## ⚙️ Getting Started
+
+### 1. Prerequisites
+- Node.js (v16.x or higher)
+- npm or yarn
+
+### 2. Installation
+
+Clone the repository and install dependencies:
+
 ```bash
-git clone https://gitlab.com/yasmiwijethunga/movie-explorer-new
-cd movie-explorer
+# Clone the repo
+git clone https://github.com/Yasmiwijethunga/Movie-explorer-new.git
 
-Github: clone https://github.com/Yasmiwijethunga/Movie-explorer-new
+# Navigate to project directory
+cd Movie-explorer-new
 
-2.Install_dependencies
-  npm install
+# Install dependencies
+npm install
+```
 
-3. Run the app
-    npm start
+### 3. Environment Setup
 
-4.API Used
-    TMDb API
-    YouTube API 
+Create a `.env` file in the root directory and add your TMDb API key:
 
-5.REACT_APP_TMDB_API_KEY=your_tmdb_api_key_here
+```env
+REACT_APP_TMDB_API_KEY=your_api_key_here
+```
 
+### 4. Running the App
 
-6. 📂 Project Structure    
+```bash
+# Start development server
+npm start
+```
 
-    src/
-├── components/ # Reusable UI components
-├── pages/ # Pages like Login, Register, Profile, Favorites
-├── context/ # Global state (e.g., AuthContext)
-├── services/ # API utilities (TMDb, YouTube)
-├── App.jsx # Main routing and layout
-└── index.js # Entry point
+The app will be available at `http://localhost:3000`.
 
-7.GitLab Repository Structure
-    movie-explorer-new/
-├── public/
-│   └── index.html
-├── src/
-├── ├──api/tmdb.js  
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── MovieCard.jsx
-│   │   └── ... (other reusable UI components)
-│   ├── pages/
-│   │   ├── Login.jsx
-│   │   ├── Register.jsx
-│   │   ├── Profile.jsx
-│   │   ├── Favorites.jsx
-│   │   ├── MovieDetails.jsx
-│   │   └── Home.jsx (and others..)
-│   ├ 
-│   ├── services/
-│   │   └── api.js
-│   ├── App.jsx
-│   ├── index.js
-│   └
-├── .gitignore
-├── README.md ✅ (see below)
-├── package.json
-└── package-lock.json
+---
 
+## 📂 Project Structure
 
-8.Folder Structure
-    /src/components – Reusable UI
-    /src.api 
-    /src/pages – Page-level views
+```text
+src/
+├── api/          # TMDb & YouTube API services
+├── components/   # Reusable UI components (Navbar, MovieCard, etc.)
+├── context/      # Auth and Theme status management
+├── Pages/        # Main application views (Home, Details, Profile)
+├── App.jsx       # Routing and core logic
+└── index.js      # Entry point
+```
 
+---
 
+## 📄 License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-9. Technologies Used
-React
+## ✍️ Author
+**Yasmi Wijethunga**
+- [GitHub](https://github.com/Yasmiwijethunga)
+- [GitLab](https://gitlab.com/yasmiwijethunga)
 
-React Router DOM
-
-Material-UI (MUI)
-
-Axios
-
-TMDb API
-
-YouTube Embed (optional)
-
-Context API (Auth/Favorites)
-
-LocalStorage for persistence
+---
+<p align="center">Made with ❤️ for Movie Lovers</p>

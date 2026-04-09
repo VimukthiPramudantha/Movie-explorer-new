@@ -6,57 +6,113 @@ import {
   Typography,
   Rating,
   CardActionArea,
+  Box,
+  Chip
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-
+import StarIcon from '@mui/icons-material/Star';
 
 const MovieCard = ({ movie }) => {
   const navigate = useNavigate();
 
-  // Handler to navigate to movie details page
   const handleClick = () => {
     navigate(`/movie/${movie.id}`);
   };
 
   return (
     <Card
-      // MUI card with fixed width, margin, and background
-      sx={{ width: 200, m: 1, backgroundColor: "background.paper" }}
+      sx={{
+        width: 280,
+        minWidth: 280,
+        flexShrink: 0,
+        m: 2,
+        backgroundColor: "var(--card-bg)",
+        backdropFilter: "blur(12px)",
+        borderRadius: "20px",
+        overflow: "hidden",
+        transition: "all 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
+        border: "1px solid var(--glass-border)",
+        boxShadow: "var(--shadow)",
+        position: "relative",
+        cursor: "pointer",
+        "&:hover": {
+          transform: "translateY(-12px) scale(1.02)",
+          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
+          border: "1px solid var(--accent-color)",
+          "& .card-media": {
+            transform: "scale(1.1)",
+          }
+        },
+      }}
       onClick={handleClick}
     >
-      <CardActionArea>
-        {/* Poster image of the movie */}
-        <CardMedia
-          component="img"
-          height="300"
-          image={
-            movie.poster_path
-              ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` // Poster from TMDb
-              : "https://via.placeholder.com/200x300?text=No+Image"   // Placeholder if no image
-          }
-          alt={movie.title}
-        />
+      <CardActionArea sx={{ display: 'flex', flexDirection: 'column', height: '100%', alignItems: 'stretch' }}>
+        <Box sx={{ position: 'relative', overflow: 'hidden', height: 420 }}>
+          <CardMedia
+            className="card-media"
+            component="img"
+            image={
+              movie.poster_path
+                ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+                : "https://via.placeholder.com/300x450?text=No+Poster"
+            }
+            alt={movie.title}
+            sx={{
+              height: '100%',
+              transition: "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
+            }}
+          />
+          
+          {/* Rating Badge */}
+          <Chip
+            icon={<StarIcon sx={{ color: 'var(--accent-color) !important', fontSize: '0.9rem !important' }} />}
+            label={movie.vote_average?.toFixed(1)}
+            sx={{
+              position: 'absolute',
+              top: 12,
+              right: 12,
+              backgroundColor: 'rgba(0, 0, 0, 0.7)',
+              backdropFilter: 'blur(4px)',
+              color: 'white',
+              fontWeight: 700,
+              fontSize: '0.75rem',
+              height: '24px',
+              border: '1px solid var(--glass-border)',
+              '& .MuiChip-label': { px: 1 }
+            }}
+          />
+        </Box>
 
-        {/* Content section with title, release year, and rating */}
-        <CardContent>
-          {/* Movie title (truncated if too long) */}
-          <Typography variant="subtitle1" noWrap>
+        <CardContent sx={{ flexGrow: 1, p: 2, background: 'linear-gradient(to top, var(--card-bg), transparent)' }}>
+          <Typography 
+            variant="subtitle1" 
+            sx={{ 
+              fontWeight: 700, 
+              lineHeight: 1.2, 
+              mb: 0.5,
+              color: 'var(--text-color)',
+              display: '-webkit-box',
+              overflow: 'hidden',
+              WebkitBoxOrient: 'vertical',
+              WebkitLineClamp: 2,
+              height: '2.4em'
+            }}
+          >
             {movie.title}
           </Typography>
 
-          {/* Release year extracted from release date */}
-          <Typography variant="body2" color="text.secondary">
-            {movie.release_date?.split("-")[0]}
-          </Typography>
-
-          {/* Rating (converts 10-point TMDb scale to 5-star format) */}
-          <Rating
-            name="read-only"
-            value={movie.vote_average / 2}
-            readOnly
-            precision={0.5}
-            size="small"
-          />
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 1 }}>
+            <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.5)', fontWeight: 500 }}>
+              {movie.release_date?.split("-")[0]}
+            </Typography>
+            <Rating
+              value={movie.vote_average / 2}
+              readOnly
+              precision={0.5}
+              size="small"
+              sx={{ color: 'var(--accent-color)' }}
+            />
+          </Box>
         </CardContent>
       </CardActionArea>
     </Card>
